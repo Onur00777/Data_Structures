@@ -1,0 +1,29 @@
+pruned map    : 12 nodes, 11 passages
+deepest victim: level 3
+first junction: (2,2), 0 steps from the dock
+
+1 robot:
+robot 1: 22 steps after the junction, branches: (3,2) (2,3) (2,1)
+operation time: 22
+lower bound   : 22
+
+2 robots:
+robot 1: 10 steps after the junction, branches: (3,2)
+robot 2: 12 steps after the junction, branches: (2,3) (2,1)
+operation time: 12
+lower bound   : 11
+
+3 robots:
+robot 1: 10 steps after the junction, branches: (3,2)
+robot 2: 6 steps after the junction, branches: (2,3)
+robot 3: 6 steps after the junction, branches: (2,1)
+operation time: 10
+lower bound   : 8
+
+4 robots:
+robot 1: 10 steps after the junction, branches: (3,2)
+robot 2: 6 steps after the junction, branches: (2,3)
+robot 3: 6 steps after the junction, branches: (2,1)
+robot 4: 0 steps after the junction, branches:
+operation time: 10
+lower bound   : 6

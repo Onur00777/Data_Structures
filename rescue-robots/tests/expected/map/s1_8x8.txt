@@ -1,0 +1,10 @@
+map nodes     : 64 / 64
+structure     : ok
+height        : 43
+leaves        : 10
+dock children : 3
+victims       : 3
+  victim 1 at (4,6), level 25, oxygen 26
+  victim 2 at (7,1), level 37, oxygen 79
+  victim 3 at (3,0), level 42, oxygen 84
+hospitals     : 0

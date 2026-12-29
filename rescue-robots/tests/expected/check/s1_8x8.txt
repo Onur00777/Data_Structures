@@ -1,0 +1,6 @@
+tiles reached : 64 / 64
+steps         : 126
+sensor faults : 0
+loops         : 0
+unreached     : 0
+is a tree     : yes

@@ -1,0 +1,9 @@
+BOOK Manifest
+BOOK Kalabalıklar
+CLASH Fatma Turgut
+CLASH Dolu Kadehi Ters Tut
+BOOK MFÖ
+CLOSING
+ayazaga 25
+gol 0
+vadi 19

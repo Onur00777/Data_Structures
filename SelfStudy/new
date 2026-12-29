@@ -1,0 +1,43 @@
+#Requires AutoHotkey v2.0
+#SingleInstance Force
+Persistent
+
+A_IconTip := "Altium Mouse Yardımcısı (Aktif)"
+A_IconHidden := !WinExist("ahk_exe X2.EXE")
+
+tray := A_TrayMenu
+tray.Delete()
+tray.Add("Aktif / Duraklat (Ctrl+F12)", ToggleSuspend)
+tray.Check("Aktif / Duraklat (Ctrl+F12)")
+tray.Add()
+tray.Add("Kapat (Çıkış)", (*) => ExitApp())
+
+ToggleSuspend(*) {
+    Suspend(-1)
+    if A_IsSuspended {
+        tray.Uncheck("Aktif / Duraklat (Ctrl+F12)")
+        A_IconTip := "Altium Mouse Yardımcısı (Duraklatıldı)"
+        TrayTip("Altium Mouse Devre Dışı", "Tekrar açmak için Ctrl+F12'ye basın.", 1)
+    } else {
+        tray.Check("Aktif / Duraklat (Ctrl+F12)")
+        A_IconTip := "Altium Mouse Yardımcısı (Aktif)"
+        TrayTip("Altium Mouse Aktif", "Yan tuş ile GND ekleyebilirsiniz.", 1)
+    }
+}
+
+#SuspendExempt
+^F12::ToggleSuspend()
+#SuspendExempt False
+
+#HotIf WinActive("ahk_exe X2.EXE")
+
+XButton1::Send("po")
+
+#HotIf
+
+Loop {
+    WinWait("ahk_exe X2.EXE")
+    A_IconHidden := false
+    WinWaitClose("ahk_exe X2.EXE")
+    A_IconHidden := true
+}

@@ -1,0 +1,9 @@
+map nodes     : 64
+deleted nodes : 21
+pruned map    : 43 nodes, 0 leaves without a victim
+
+rescue tour:
+victim 1 at (4,6)
+victim 2 at (7,1)
+victim 3 at (3,0)
+tour steps    : 84
