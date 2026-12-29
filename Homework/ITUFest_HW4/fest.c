@@ -161,17 +161,21 @@ Show pop_min(void) {
     }
     return min;   
 }
-void emit_results(Stage *p) {
-    // TODO Stage 4
-    // For one node, use the following line:
-    // printf("  printf(\"%s %%d\\n\", end_%s);\n", p->name, p->name);
-    (void)p;
+void emit_show(Show h) {
+    printf("  if (end_%s <= %d) {\n", h.stage->name, h.time);
+    printf("    end_%s = %d + ", h.stage->name, h.time);
+    emit_expr(h.root);
+    printf(";\n");
+    printf("    puts(\"BOOK %s\");\n", h.band);
+    printf("  } else puts(\"CLASH %s\");\n", h.band);
 }
 
 
-void emit_show(Show h) {
-    // TODO Stage 5: emit a C conditional for this request.
-    (void)h;
+void emit_results(Stage *p) {
+    if (p == NULL) return;
+    emit_results(p->left);
+    printf("  printf(\"%s %%d\\n\", end_%s);\n", p->name, p->name);
+    emit_results(p->right);
 }
 
 int main(void) {
