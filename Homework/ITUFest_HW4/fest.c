@@ -38,7 +38,18 @@ Stage *insert(Stage *p, Stage *item) {
     else
         p->right = insert(p->right, item);
     update(p);
-    // TODO Stage 4: rebalance and return the new subtree root.
+        int fark = height(p->left) - height(p->right);
+
+    if (fark > 1) {                                       // SOL uzun
+        if (height(p->left->left) < height(p->left->right))
+            p->left = rotate_left(p->left);               // kırıksa önce düzelt
+        return rotate_right(p);                           // sağa döndür
+    }
+    if (fark < -1) {                                      // SAĞ uzun
+        if (height(p->right->right) < height(p->right->left))
+            p->right = rotate_right(p->right);            // kırıksa önce düzelt
+        return rotate_left(p);                            // sola döndür
+    }
     return p;
 }
 
