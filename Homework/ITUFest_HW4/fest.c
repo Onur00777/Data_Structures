@@ -123,7 +123,7 @@ int earlier(Show a, Show b) {
 void push(Show h) {
     int i = count;
     heap[i] = h;
-    count++
+    count++;
 
     while(i>0){
         int parent = (i-1)/2;
@@ -135,8 +135,31 @@ void push(Show h) {
     }
 }
 Show pop_min(void) {
-    // TODO Stage 3
-    return (Show){0};
+    Show min = heap[0];
+    count--;
+    heap[0] = heap[count]; //son kişiyi tepeye aldık ama sıra yanlış. düzeltilecek.
+    
+    
+    //2*i + 1 işlemi numarası i olanın çocuğunun numarasını verir. 
+    int i = 0;
+    while (2 * i + 1 < count) {  // sol çocuğun numarasında biri gerçekten var mı?
+        int child = 2 * i + 1;   // şimdilik sol çocuğu seç
+
+
+        // sağ çocuk da varsa VE soldan erkense, onu seç
+        if (child + 1 < count && earlier(heap[child + 1], heap[child]))
+            child = child + 1;
+
+        // seçtiğim çocuk benden erken değilse yerim doğru, dur
+        if (earlier(heap[child], heap[i]) == 0) break;
+
+        Show temp = heap[i];     // çocukla yer değiştir (push'takinin aynısı)
+        heap[i] = heap[child];
+        heap[child] = temp;
+
+        i = child;               // artık çocuğun yerindeyim, bir kat aşağıda
+    }
+    return min;   
 }
 void emit_results(Stage *p) {
     // TODO Stage 4
